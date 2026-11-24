@@ -153,7 +153,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .studio-mosaic[data-drifting] figure {
+  .studio-mosaic[data-drifting] figure[data-drift] {
     transform: translate3d(0, var(--mosaic-y, 0px), 0);
   }
 }
@@ -165,9 +165,9 @@
   object-position: var(--crop, center);
 }
 
-.studio-mosaic__rings { --x: 74%; --y: 1%; --w: 20.5%; --ratio: .82; --crop: 50% 59%; }
-.studio-mosaic__fitting { --x: 9%; --y: 4.5%; --w: 23%; --ratio: 1.19; --crop: 50% 52%; }
-.studio-mosaic__portrait { --x: 43%; --y: 8%; --w: 15%; --ratio: .81; --crop: 50% 57%; }
+.studio-mosaic__rings { --x: 71.5%; --y: 1%; --w: 23.5%; --ratio: .82; --crop: 50% 59%; }
+.studio-mosaic__fitting { --x: 9%; --y: 4.5%; --w: 26%; --ratio: 1.19; --crop: 50% 52%; }
+.studio-mosaic__portrait { --x: 43%; --y: 7.5%; --w: 17.5%; --ratio: .81; --crop: 50% 57%; }
 .studio-mosaic__space { --x: 17.5%; --y: 30%; --w: 65%; --ratio: 1.5; }
 .studio-mosaic__conversation { --x: 5%; --y: 75%; --w: 20%; --ratio: 1.08; --crop: 50% 47%; }
 .studio-mosaic__hammer { --x: 52%; --y: 74%; --w: 21%; --ratio: 1.48; --crop: 50% 56%; }
@@ -293,9 +293,9 @@
   }
 
   .studio-mosaic { width: min(100%, 650px); aspect-ratio: .355; }
-  .studio-mosaic__rings { --x: 61%; --w: 34%; }
-  .studio-mosaic__fitting { --x: 5%; --y: 8.5%; --w: 42%; }
-  .studio-mosaic__portrait { --x: 68%; --y: 19%; --w: 25%; }
+  .studio-mosaic__rings { --x: 56%; --w: 39%; }
+  .studio-mosaic__fitting { --x: 5%; --y: 8.5%; --w: 48%; }
+  .studio-mosaic__portrait { --x: 64%; --y: 19%; --w: 30%; }
   .studio-mosaic__space { --x: 4%; --y: 34%; --w: 92%; --ratio: 1.44; }
   .studio-mosaic__conversation { --x: 5%; --y: 63.5%; --w: 39%; --ratio: 1.14; }
   .studio-mosaic__hammer { --x: 59%; --y: 66%; --w: 36%; }
