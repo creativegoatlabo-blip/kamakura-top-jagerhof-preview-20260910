@@ -272,6 +272,10 @@ html:has(.panel-menu[open]) {
 }
 
 @media (max-width: 767px) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  html:has(.panel-menu[open]) { scrollbar-gutter: auto; }
+
   .panel-menu {
     --edge: 8px;
     --inset: clamp(18px, 5.9vw, 32px);
@@ -283,6 +287,8 @@ html:has(.panel-menu[open]) {
     gap: 6px;
     padding-block: 8px 7px;
   }
+
+  .panel-menu .drawer-close span { color: var(--color-green); }
 
   .drawer-content {
     padding-block: 16px max(16px, env(safe-area-inset-bottom));
@@ -382,4 +388,82 @@ html:has(.panel-menu[open]) {
   @keyframes leave-level {
     from { opacity: .4; transform: translateX(-8px); }
   }
+}
+
+/* 工房の壁に落ちるやわらかな光を、緑の面に重ねる。 */
+.opening-story,
+.works-intro,
+.renewal-footer {
+  background-color: var(--color-green);
+  background-image:
+    radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
+    radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
+    radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%),
+    linear-gradient(135deg, rgb(15 31 22 / .08), transparent 55%, rgb(12 29 20 / .08));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-motion .opening-backdrop::after {
+    background-color: var(--color-green);
+    background-image:
+      radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
+      radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
+      radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-review .concept-edition {
+    background-color: var(--color-green);
+    background-image: radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%), radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%);
+  }
+}
+
+/* CSS内の微細な粒子と陰影で、塗り壁のような手触りを表現する。 */
+:root {
+  --green-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.12' numOctaves='3' stitchTiles='stitch' seed='9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.60'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.72'/%3E%3C/svg%3E");
+}
+.opening-story, .works-intro, .renewal-footer {
+  background-image: var(--green-grain),
+    radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
+    radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
+    radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%),
+    linear-gradient(135deg, rgb(15 31 22 / .08), transparent 55%, rgb(12 29 20 / .08));
+  background-size: 180px 180px, auto, auto, auto, auto;
+  background-blend-mode: soft-light, normal, normal, normal, normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-motion .opening-backdrop::after {
+    background-image: var(--green-grain),
+      radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
+      radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
+      radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%);
+    background-size: 180px 180px, auto, auto, auto;
+    background-blend-mode: soft-light, normal, normal, normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-review .concept-edition {
+    background-image: var(--green-grain), radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%), radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%);
+    background-size: 180px 180px, auto, auto;
+    background-blend-mode: soft-light, normal, normal;
+  }
+}
+
+/* 素材の平均色を重ね、深緑の色味を保ったまま模様の濃淡を抑える。 */
+:root {
+  --requested-green-texture: url("./assets/green-texture-20261127.png?v=9f69c418f7f4");
+  --green-texture-veil: rgb(60 88 71 / 40%);
+}
+.site-notice,
+.opening-story,
+.works-intro,
+.locations,
+.renewal-footer,
+.opening-motion .opening-backdrop::after,
+.client-review .opening-story:not(.opening-motion) .concept-edition {
+  background-image: linear-gradient(var(--green-texture-veil), var(--green-texture-veil)),
+    var(--requested-green-texture);
+  background-repeat: repeat;
+  background-size: auto;
+  background-blend-mode: normal;
 }

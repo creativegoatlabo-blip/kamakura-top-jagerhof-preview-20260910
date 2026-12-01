@@ -6,6 +6,7 @@
   --location-text: var(--color-paper-light);
   --location-muted: var(--color-paper);
   background: var(--color-green);
+  background-position: 0 var(--location-background-y, 0px);
   color: var(--location-text);
 }
 .locations-heading {
@@ -35,7 +36,8 @@
   align-items: start;
 }
 .location-filters { display: grid; justify-items: start; gap: 3px; }
-.location-filters[hidden], .location-controls[hidden], .location-card[hidden], .location-photo-toggle[hidden] { display: none; }
+.location-filters[hidden], .location-card[hidden], .location-photo-toggle[hidden] { display: none; }
+.locations-browser.is-measuring-photos :is(.location-card, .location-controls)[hidden] { display: flex; }
 .location-filters button {
   display: inline-flex;
   align-items: center;
@@ -82,10 +84,18 @@
   aspect-ratio: 2 / 3;
   position: relative;
   overflow: hidden;
-  isolation: isolate;
   background: var(--color-paper);
+  max-height: var(--location-photo-max-height, none);
 }
 .location-photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.location-photo-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.location-photo-fade .location-photo { position: absolute; top: 0; background: none; max-height: none; }
 .location-photo-interior {
   position: absolute;
   inset: 0;
@@ -98,7 +108,7 @@
 }
 .location-photo-toggle {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   bottom: 10px;
   right: 10px;
   display: inline-flex;
@@ -137,22 +147,10 @@
 .location-info small { display: block; font-size: 11px; color: var(--location-muted); }
 .location-card .location-detail { align-self: start; margin-top: auto; gap: 22px; font-size: 13px; }
 .location-controls {
-  display: flex;
+  --carousel-control-color: var(--location-text);
   grid-column: 2;
-  justify-content: flex-end;
-  gap: 10px;
-  margin: 14px var(--location-gutter) 0 0;
+  margin-inline-end: var(--location-gutter);
 }
-.location-controls button {
-  width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--color-line-dark);
-  background: transparent;
-  color: var(--location-text);
-  font: 400 18px/1 var(--font-body);
-  cursor: pointer;
-}
-.location-controls button[aria-disabled="true"] { opacity: .4; cursor: default; }
 .location-visually-hidden {
   position: absolute;
   width: 1px;

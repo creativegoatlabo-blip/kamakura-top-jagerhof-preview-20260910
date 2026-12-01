@@ -5,6 +5,7 @@
   if (!track) return;
 
   const cards = [...track.querySelectorAll('.location-card')];
+  const referencePhoto = cards[0].querySelector('.location-photo');
   const section = track.closest('.locations');
   const scrollArea = track.closest('.locations-scroll');
   const browser = track.closest('.locations-browser');
@@ -31,35 +32,77 @@
     return Math.max(0, Math.min(travel, stickyTop - scrollArea.getBoundingClientRect().top));
   }
 
+  function rememberProgress(progress) {
+    lastProgress = progress;
+    // Offset the texture by the same distance as the sticky panel.
+    section.style.setProperty('--location-background-y', `${progress}px`);
+  }
+
   function measureScroll() {
     updateControls();
     const maxScroll = track.scrollWidth - track.clientWidth;
-    // Let tall cards finish entering the viewport before they pin.
-    stickyTop = Math.min((header?.offsetHeight ?? 0) + 16, innerHeight - browser.offsetHeight - 16);
+    stickyTop = (header?.offsetHeight ?? 0) + 10;
     travel = reducedMotion.matches || maxScroll <= 1 ? 0 : maxScroll;
     scrollArea.style.setProperty('--location-travel', `${travel}px`);
     scrollArea.style.setProperty('--location-sticky-top', `${stickyTop}px`);
     scrollArea.classList.toggle('is-scroll-linked', travel > 0);
-    lastProgress = scrollProgress();
+    if (!reducedMotion.matches) {
+      // Use the full list and controls for sizing, even with a filter selected.
+      browser.classList.add('is-measuring-photos');
+      const controlsAndCopyHeight = browser.getBoundingClientRect().height - referencePhoto.getBoundingClientRect().height;
+      browser.classList.remove('is-measuring-photos');
+      const availableHeight = document.documentElement.clientHeight - stickyTop - controlsAndCopyHeight - 10;
+      scrollArea.style.setProperty('--location-photo-max-height', `${Math.max(140, Math.floor(availableHeight))}px`);
+    } else {
+      scrollArea.style.removeProperty('--location-photo-max-height');
+    }
+    rememberProgress(scrollProgress());
   }
 
   function syncScroll() {
     frame = 0;
     const progress = scrollProgress();
+    if (progress === lastProgress) return;
     // Relative movement keeps native horizontal scrolling and swipes in control.
-    if (progress !== lastProgress) track.scrollLeft += progress - lastProgress;
-    lastProgress = progress;
+    track.scrollLeft += progress - lastProgress;
+    rememberProgress(progress);
   }
 
   function scheduleScroll() {
     if (travel && !frame) frame = requestAnimationFrame(syncScroll);
   }
 
+  function snapshotVisiblePhotos() {
+    const layer = document.createElement('div');
+    layer.className = 'location-photo-fade';
+    layer.setAttribute('aria-hidden', 'true');
+    const trackBounds = track.getBoundingClientRect();
+    for (const photo of track.querySelectorAll('.location-card:not([hidden]) .location-photo')) {
+      const { left, right, width, height } = photo.getBoundingClientRect();
+      if (right <= trackBounds.left || left >= trackBounds.right) continue;
+      const snapshot = photo.cloneNode(false);
+      snapshot.style.left = `${left - trackBounds.left}px`;
+      snapshot.style.width = `${width}px`;
+      snapshot.style.height = `${height}px`;
+      for (const image of photo.querySelectorAll('img')) {
+        if (!image.naturalWidth) continue;
+        const copy = image.cloneNode(false);
+        copy.loading = 'eager';
+        copy.style.opacity = getComputedStyle(image).opacity;
+        snapshot.append(copy);
+      }
+      if (snapshot.childElementCount) layer.append(snapshot);
+    }
+    return layer;
+  }
+
   filters.addEventListener('click', event => {
     const button = event.target.closest('[data-location-filter]');
     if (!button || button.getAttribute('aria-pressed') === 'true') return;
 
-    const wasPinned = travel > 0 && scrollProgress() > 0 && scrollProgress() < travel;
+    const panelTop = browser.getBoundingClientRect().top;
+    track.querySelector('.location-photo-fade')?.remove();
+    const outgoingPhotos = reducedMotion.matches ? null : snapshotVisiblePhotos();
     const area = button.dataset.locationFilter;
     for (const filter of filters.querySelectorAll('button')) {
       filter.setAttribute('aria-pressed', String(filter === button));
@@ -70,10 +113,25 @@
     track.scrollTo({ left: 0, behavior: 'instant' });
     status.textContent = `${button.firstChild.textContent.trim()}、${cards.filter(card => !card.hidden).length}店舗を表示`;
     measureScroll();
-    if (wasPinned) {
-      const top = window.scrollY + scrollArea.getBoundingClientRect().top;
-      window.scrollTo({ top: top - Math.max(0, stickyTop), behavior: 'instant' });
-      lastProgress = scrollProgress();
+    // If the panel is already leaving its sticky range, include the new travel.
+    const targetAreaTop = panelTop < stickyTop - 1 ? panelTop - travel : panelTop;
+    const adjustment = scrollArea.getBoundingClientRect().top - targetAreaTop;
+    if (Math.abs(adjustment) >= 1) {
+      window.scrollBy({ top: adjustment, behavior: 'instant' });
+      rememberProgress(scrollProgress());
+    }
+
+    if (!outgoingPhotos) return;
+    const timing = {duration: 650, easing: 'cubic-bezier(.42, 0, .4, 1)'};
+    // Fade the photos in place while the filtered store details update immediately.
+    track.append(outgoingPhotos);
+    outgoingPhotos.animate({opacity: [1, 0]}, timing).onfinish = () => outgoingPhotos.remove();
+    for (const image of track.querySelectorAll('.location-card:not([hidden]) .location-photo img')) {
+      image.animate([
+        {filter: 'opacity(.8)'},
+        {filter: 'opacity(1)', offset: .65},
+        {filter: 'opacity(1)'}
+      ], timing);
     }
   });
 
@@ -116,6 +174,13 @@
   track.addEventListener('scroll', updateControls, { passive: true });
   window.addEventListener('scroll', scheduleScroll, { passive: true });
   window.addEventListener('resize', measureScroll, { passive: true });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted || track.scrollLeft > 0) return;
+    // A reload can restore the page's vertical position before the track's.
+    const progress = scrollProgress();
+    track.scrollLeft = progress;
+    rememberProgress(progress);
+  });
   reducedMotion.addEventListener('change', measureScroll);
   new ResizeObserver(measureScroll).observe(browser);
   measureScroll();

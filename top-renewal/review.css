@@ -35,8 +35,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .client-review .hero-title-glyph {
-    animation: title-emerge 1400ms var(--ease-out) backwards;
-    animation-delay: calc(180ms + var(--char) * 75ms);
+    animation: title-emerge 1250ms var(--ease-out) backwards;
+    animation-delay: calc(140ms + var(--char) * 65ms);
   }
 }
 @keyframes title-emerge {
