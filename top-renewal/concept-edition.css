@@ -74,11 +74,13 @@
   .motion-ready .concept-block {
     transition: opacity 1750ms cubic-bezier(.33, 0, .22, 1),
       transform 1750ms cubic-bezier(.33, 0, .22, 1);
-    transition-delay: 420ms;
+    transition-delay: 200ms;
   }
-  .motion-ready p.concept-block { transition-delay: 640ms; }
-  .motion-ready p.concept-block:last-of-type { transition-delay: 860ms; }
-  .motion-ready .concept-edition .text-link { transition-delay: 1050ms; }
+  .motion-ready p.concept-block { transition-delay: 300ms; }
+  .motion-ready p.concept-block:last-of-type { transition-delay: 400ms; }
+  .motion-ready .courses-heading .section-label.concept-block { transition-delay: 200ms; }
+  .motion-ready .courses-heading .renewal-heading.concept-block { transition-delay: 300ms; }
+  .motion-ready .concept-edition .text-link { transition-delay: 500ms; }
   .motion-ready .concept-edition .text-link:focus-visible { transition: none; }
   .motion-ready .concept-block:not(.seen):not(:focus) {
     opacity: 0;
@@ -130,4 +132,29 @@
   .client-review .concept-edition { padding-inline: 20px; }
   .concept-edition h2 { font-size: 22px; }
   .concept-edition p { font-size: 14px; }
+}
+
+/* 大きな写真と余白で、工房の空気を包み込む。 */
+@media (min-width: 64rem) {
+  .client-review .concept-edition { min-height: max(980px, 115lvh); }
+  .concept-message { width: min(50%, 44rem); }
+  .concept-photo--craft { --photo-width: clamp(220px, 23vw, 340px); inset: 8% auto auto -2%; aspect-ratio: 4 / 5; }
+  .concept-photo--ring { --photo-width: clamp(220px, 23vw, 340px); inset: 7% 4% auto auto; aspect-ratio: 1 / 1; }
+  .concept-photo--workshop { --photo-width: clamp(220px, 24vw, 355px); inset: auto auto 8% 3%; aspect-ratio: 3 / 2; }
+  .concept-photo--hospitality { --photo-width: clamp(190px, 21vw, 315px); inset: auto -1% 8% auto; aspect-ratio: 4 / 5; }
+}
+@media (max-width: 63.99rem) {
+  .client-review .concept-edition {
+    min-height: 0;
+    padding-block: clamp(270px, 58vw, 420px) clamp(320px, 61vw, 470px);
+  }
+  .concept-photo--craft { --photo-width: clamp(165px, 40vw, 290px); inset: 40px auto auto -4%; aspect-ratio: 4 / 3; }
+  .concept-photo--ring { --photo-width: clamp(156px, 39vw, 290px); inset: 64px 4% auto auto; aspect-ratio: 1 / 1; }
+  .concept-photo--workshop { --photo-width: clamp(175px, 44vw, 320px); inset: auto auto 38px 3%; aspect-ratio: 3 / 2; }
+  .concept-photo--hospitality { --photo-width: clamp(155px, 39vw, 280px); inset: auto -3% 65px auto; aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-motion .concept-photo { filter: blur(var(--concept-photo-blur, 0px)); transition: opacity 1100ms cubic-bezier(.22, 1, .36, 1), filter 1100ms cubic-bezier(.22, 1, .36, 1); }
+  .motion-ready .concept-block { transition-property: opacity, transform, filter; }
+  .motion-ready .concept-block:not(.seen):not(:focus) { filter: blur(5px); }
 }

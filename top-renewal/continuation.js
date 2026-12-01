@@ -144,3 +144,55 @@
   reducedMotion.addEventListener('change', queueDepth);
   desktop.addEventListener('change', queueDepth);
 })();
+
+/* 前のコースがゆっくり奥へ退き、次の写真が重なる。 */
+(() => {
+  const gallery = document.querySelector('.course-gallery');
+  if (!gallery || !('IntersectionObserver' in window)) return;
+  const cards = [...gallery.querySelectorAll('.course-card')];
+  if (cards.length < 2) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 767px)');
+  const header = document.getElementById('header');
+  let active = false, frame = 0;
+  let stickyTop = null;
+  function draw() {
+    frame = 0;
+    if (!active || motion.matches) return;
+    const stop = mobile.matches
+      ? (header?.offsetHeight ?? 84) + 20
+      : Math.max(88, Math.round((document.documentElement.clientHeight - cards[0].offsetHeight) / 2));
+    if (stop !== stickyTop) {
+      stickyTop = stop;
+      gallery.style.setProperty('--course-sticky-top', `${stickyTop}px`);
+    }
+    const bounds = cards.map(card => card.getBoundingClientRect());
+    for (let index = 0; index < cards.length - 1; index++) {
+      // Keep shrinking until the incoming card reaches the shared stop.
+      const distance = bounds[index + 1].top - stickyTop;
+      const progress = Math.max(0, Math.min(1, 1 - distance / bounds[index].height));
+      cards[index].style.setProperty('--course-stack-scale', (1 - progress * .14).toFixed(4));
+      cards[index].toggleAttribute('data-course-covered', distance <= 0);
+    }
+  }
+  function schedule() { if (active && !motion.matches && !frame) frame = requestAnimationFrame(draw); }
+  function sync() {
+    document.documentElement.classList.toggle('course-stack-ready', !motion.matches);
+    if (motion.matches) {
+      stickyTop = null;
+      gallery.style.removeProperty('--course-sticky-top');
+      for (const card of cards) {
+        card.style.removeProperty('--course-stack-scale');
+        card.removeAttribute('data-course-covered');
+      }
+    } else {
+      schedule();
+    }
+  }
+  new IntersectionObserver(([entry]) => { active = entry.isIntersecting; schedule(); }, {rootMargin: '200px 0px'}).observe(gallery);
+  addEventListener('scroll', schedule, {passive: true});
+  addEventListener('resize', schedule, {passive: true});
+  addEventListener('pageshow', schedule);
+  motion.addEventListener('change', sync);
+  sync();
+})();

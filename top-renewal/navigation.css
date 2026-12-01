@@ -426,9 +426,10 @@ summary {
 
 .site-footer__language {
   font-size: 13px;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: .25em;
 }
+@media (hover: hover) { .site-footer__language:hover { text-decoration: underline; } }
 
 .site-footer__groups {
   display: grid;

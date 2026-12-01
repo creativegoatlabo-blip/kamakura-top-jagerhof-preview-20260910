@@ -193,7 +193,7 @@
       entry.target.classList.add('seen');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.28, rootMargin: '0px 0px -9% 0px' });
+  }, { threshold: 0.15, rootMargin: '0px 0px -2% 0px' });
   document.querySelectorAll('.concept-block').forEach(block => conceptReveal.observe(block));
 
   let scheduled = false;
