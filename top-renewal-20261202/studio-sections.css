@@ -348,6 +348,7 @@
     font-size: clamp(25px, 6.9vw, 32px);
   }
 
+  .studio-experience { padding-top: 32px; }
   .studio-mosaic { width: min(100%, 650px); aspect-ratio: .66; }
   .studio-mosaic__rings { --x: 56%; --w: 39%; }
   .studio-mosaic__fitting { --x: 5%; --y: 20%; --w: 48%; }
