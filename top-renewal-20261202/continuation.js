@@ -7,48 +7,12 @@
   const visitVideo = document.querySelector('#visit-film');
   if (visitVideo) {
     const visit = document.querySelector('#visit');
-    const visitFrame = visit.querySelector('.visit-frame');
     const startButton = document.querySelector('#visit-video-start');
     const dialog = document.querySelector('#menu-dialog');
-    const smallScreen = matchMedia('(max-width: 767px)');
     const mobileMedia = matchMedia('(max-width: 767px), (max-height: 580px) and (any-pointer: coarse)');
     const connection = navigator.connection;
     let visitVisible = false;
     let autoplayBlocked = false;
-    let widthFrame = 0;
-    let previousEdge;
-    let previousFrameTime;
-
-    function updateVisitWidth(now = performance.now()) {
-      if (widthFrame) cancelAnimationFrame(widthFrame);
-      widthFrame = 0;
-      if (!visitFrame || reducedMotion.matches) return;
-      const viewport = document.documentElement.clientHeight;
-      const { top, height } = visit.getBoundingClientRect();
-      if (!height) return;
-      const leadIn = Math.min(viewport * (smallScreen.matches ? .16 : .02), height * .3);
-      // The frame reaches full width when the section's bottom enters the viewport.
-      const progress = Math.max(0, Math.min(1, (viewport - top - leadIn) / (height - leadIn)));
-      const targetEdge = 1 - progress * progress * (3 - 2 * progress);
-      let edge = targetEdge;
-      if (smallScreen.matches && visitVisible && previousEdge !== undefined) {
-        const elapsed = Math.min(20, Math.max(1, now - previousFrameTime));
-        const delta = targetEdge - previousEdge;
-        if (Math.abs(delta) > .001) {
-          edge = previousEdge + delta * (1 - Math.exp(-elapsed / 92));
-          widthFrame = requestAnimationFrame(updateVisitWidth);
-        }
-      }
-      previousEdge = edge;
-      previousFrameTime = now;
-      visitFrame.style.setProperty('--visit-edge', edge.toFixed(4));
-    }
-
-    function scheduleVisitWidth() {
-      if (visitVisible && !reducedMotion.matches && !widthFrame) {
-        widthFrame = requestAnimationFrame(updateVisitWidth);
-      }
-    }
 
     function mayPlayVisit() {
       return visitVisible && !reducedMotion.matches && !document.hidden &&
@@ -95,21 +59,15 @@
     new IntersectionObserver(([entry]) => {
       visitVisible = entry.isIntersecting;
       syncVisitVideo();
-      updateVisitWidth();
     }, { threshold: 0.01 }).observe(visit);
 
-    updateVisitWidth();
-    addEventListener('scroll', scheduleVisitWidth, { passive: true });
-    addEventListener('resize', scheduleVisitWidth, { passive: true });
     document.addEventListener('visibilitychange', syncVisitVideo);
     reducedMotion.addEventListener('change', syncVisitVideo);
-    reducedMotion.addEventListener('change', () => updateVisitWidth());
     mobileMedia.addEventListener('change', syncVisitVideo);
     connection?.addEventListener?.('change', syncVisitVideo);
     if (dialog) new MutationObserver(syncVisitVideo).observe(dialog, { attributes: true, attributeFilter: ['open'] });
     addEventListener('pagehide', () => visitVideo.pause());
     addEventListener('pageshow', syncVisitVideo);
-    addEventListener('pageshow', () => updateVisitWidth());
   }
 
   const layers = [...document.querySelectorAll('[data-depth]')];
