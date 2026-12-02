@@ -262,10 +262,12 @@ a:is(:hover, :focus-visible) .link-arrow { transform: translateX(5px); }
     min-height: 320px;
   }
   .course-card__link::before {
-    background: linear-gradient(to top, rgb(14 21 18 / 90%), rgb(14 21 18 / 72%) 16%, transparent 49%);
+    background: linear-gradient(to top,
+      rgb(14 21 18 / 90%),
+      rgb(14 21 18 / 72%) var(--course-shade-midpoint, 16%),
+      transparent var(--course-shade-end, 49%));
   }
-  .course-marriage .course-image img,
-  .course-anniversary .course-image img { object-position: center; }
+  .course-marriage .course-image img { object-position: center; }
   .course-set .course-image { background: var(--color-ink); }
   .course-set .course-image img {
     height: auto;
@@ -275,6 +277,12 @@ a:is(:hover, :focus-visible) .link-arrow { transform: translateX(5px); }
   .course-caption h3 { font-size: clamp(22px, 5.9vw, 30px); letter-spacing: .015em; word-break: keep-all; }
   .course-caption p { margin-top: 4px; font-size: 13px; }
   .course-card__more { margin-top: 14px; font-size: 12px; }
+  .course-anniversary .course-image img {
+    object-position: center 86%;
+    scale: 1.08;
+    transform-origin: center bottom;
+  }
+  .course-anniversary .course-caption { padding-block-end: 22px; }
   .other-courses { margin-top: 60px; padding-top: 26px; }
   .other-courses > h3 { margin-bottom: 22px; font-size: 17px; }
   .other-courses nav { gap: 30px 18px; }
@@ -340,9 +348,22 @@ a:is(:hover, :focus-visible) .link-arrow { transform: translateX(5px); }
   .client-review .menu-utility { gap:5px 20px; font-size:13px; }
 }
 @media (max-width: 359px) {
+  .course-anniversary .course-image img { object-position: center bottom; }
   .visit-button { padding-inline: 7px; gap: 2px; font-size: 12.5px; }
   .visit-button-arrow { font-size: 15px; }
   .visit-note { font-size: 11px; text-wrap: balance; }
+}
+@media (max-width: 389px), (max-width: 767px) and (max-height: 640px) {
+  .course-anniversary .course-card__link {
+    --course-shade-midpoint: max(16%, 150px);
+    --course-shade-end: max(49%, 250px);
+  }
+}
+@media (min-width: 520px) and (max-width: 767px) and (orientation: landscape) {
+  .course-anniversary .course-image img { object-position: center 70%; }
+}
+@media (min-width: 520px) and (max-width: 599px) and (orientation: landscape) {
+  .course-anniversary .course-image img { object-position: center 76%; }
 }
 @media (max-width: 767px) {
   .renewal-content :is(#journal-title, #faq-title) { font-size:var(--mobile-section-heading); }
