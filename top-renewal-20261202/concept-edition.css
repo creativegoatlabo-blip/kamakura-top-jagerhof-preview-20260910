@@ -1,0 +1,160 @@
+.client-review .concept-edition {
+  display: grid;
+  place-items: center;
+  min-height: max(860px, 100lvh);
+  padding-block: clamp(168px, 14vw, 216px);
+}
+
+.concept-message {
+  width: min(100%, 49vw, 44rem);
+  position: relative;
+  z-index: 1;
+}
+
+.concept-edition h2 {
+  font-size: 32px;
+  line-height: 2.2;
+  letter-spacing: .10em;
+}
+
+.concept-edition p {
+  margin-block-start: clamp(43px, 5vw, 72px);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 2.35;
+  letter-spacing: .08em;
+}
+.concept-phrase { display: inline-block; }
+
+.concept-photo {
+  position: absolute;
+  z-index: 0;
+  width: var(--photo-width);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.concept-photo img {
+  position: absolute;
+  top: -18%;
+  left: 0;
+  width: 100%;
+  height: 136%;
+  object-fit: cover;
+}
+
+.concept-photo--craft {
+  --photo-width: clamp(118px, 14vw, 212px);
+  inset: 15% auto auto 7%;
+}
+
+.concept-photo--ring {
+  --photo-width: clamp(124px, 14.6vw, 224px);
+  inset: 8% 8% auto auto;
+}
+
+.concept-photo--workshop {
+  --photo-width: clamp(125px, 15vw, 225px);
+  inset: auto auto 8% 9%;
+}
+
+.concept-photo--hospitality {
+  --photo-width: clamp(110px, 13vw, 193px);
+  inset: auto 5.5% 13% auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening-motion .concept-photo {
+    opacity: var(--concept-photo-opacity, 1);
+  }
+  .opening-motion .concept-photo img {
+    transform: translate3d(0, clamp(-13%, var(--concept-crop-y, 0px), 13%), 0);
+    will-change: transform;
+  }
+  .motion-ready .concept-block {
+    transition: opacity 1750ms cubic-bezier(.33, 0, .22, 1),
+      transform 1750ms cubic-bezier(.33, 0, .22, 1);
+    transition-delay: 200ms;
+  }
+  .motion-ready p.concept-block { transition-delay: 300ms; }
+  .motion-ready p.concept-block:last-of-type { transition-delay: 400ms; }
+  .motion-ready .courses-heading .section-label.concept-block { transition-delay: 200ms; }
+  .motion-ready .courses-heading .renewal-heading.concept-block { transition-delay: 300ms; }
+  .motion-ready .concept-edition .text-link { transition-delay: 500ms; }
+  .motion-ready .concept-edition .text-link:focus-visible { transition: none; }
+  .motion-ready .concept-block:not(.seen):not(:focus) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .client-review .concept-edition {
+    --craft-photo-width: clamp(104px, 24vw, 152px);
+    min-height: 100lvh;
+    padding-block: max(234px, calc(64px + 1.5 * var(--craft-photo-width))) clamp(229px, 32vw, 288px);
+  }
+  .concept-message { width: min(100%, 38rem); }
+  .concept-edition h2 { font-size: 30px; }
+  .concept-photo--craft {
+    --photo-width: var(--craft-photo-width);
+    inset: 49px auto auto 8%;
+  }
+  .concept-photo--ring {
+    --photo-width: clamp(110px, 25vw, 160px);
+    inset: 22px 10% auto auto;
+  }
+  .concept-photo--workshop {
+    --photo-width: clamp(94px, 17vw, 146px);
+    inset: auto auto 26px 13%;
+  }
+  .concept-photo--hospitality {
+    --photo-width: clamp(83px, 15vw, 132px);
+    inset: auto 8% 62px auto;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .concept-edition h2 {
+    font-size: 24px;
+  }
+  .concept-edition p {
+    font-size: 16px;
+    margin-block-start: 43px;
+  }
+}
+
+@media (max-width: 374px) {
+  .concept-edition p { font-size: 15px; letter-spacing: .06em; }
+}
+
+@media (max-width: 359px) {
+  .client-review .concept-edition { padding-inline: 20px; }
+  .concept-edition h2 { font-size: 22px; }
+  .concept-edition p { font-size: 14px; }
+}
+
+/* 大きな写真と余白で、工房の空気を包み込む。 */
+@media (min-width: 64rem) {
+  .client-review .concept-edition { min-height: max(980px, 115lvh); }
+  .concept-message { width: min(50%, 44rem); }
+  .concept-photo--craft { --photo-width: clamp(220px, 23vw, 340px); inset: 8% auto auto -2%; aspect-ratio: 4 / 5; }
+  .concept-photo--ring { --photo-width: clamp(220px, 23vw, 340px); inset: 7% 4% auto auto; aspect-ratio: 1 / 1; }
+  .concept-photo--workshop { --photo-width: clamp(220px, 24vw, 355px); inset: auto auto 8% 3%; aspect-ratio: 3 / 2; }
+  .concept-photo--hospitality { --photo-width: clamp(190px, 21vw, 315px); inset: auto -1% 8% auto; aspect-ratio: 4 / 5; }
+}
+@media (max-width: 63.99rem) {
+  .client-review .concept-edition {
+    min-height: 0;
+    padding-block: clamp(270px, 58vw, 420px) clamp(320px, 61vw, 470px);
+  }
+  .concept-photo--craft { --photo-width: clamp(165px, 40vw, 290px); inset: 40px auto auto -4%; aspect-ratio: 4 / 3; }
+  .concept-photo--ring { --photo-width: clamp(156px, 39vw, 290px); inset: 64px 4% auto auto; aspect-ratio: 1 / 1; }
+  .concept-photo--workshop { --photo-width: clamp(175px, 44vw, 320px); inset: auto auto 38px 3%; aspect-ratio: 3 / 2; }
+  .concept-photo--hospitality { --photo-width: clamp(155px, 39vw, 280px); inset: auto -3% 65px auto; aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-motion .concept-photo { filter: blur(var(--concept-photo-blur, 0px)); transition: opacity 1100ms cubic-bezier(.22, 1, .36, 1), filter 1100ms cubic-bezier(.22, 1, .36, 1); }
+  .motion-ready .concept-block { transition-property: opacity, transform, filter; }
+  .motion-ready .concept-block:not(.seen):not(:focus) { filter: blur(5px); }
+}
