@@ -67,8 +67,6 @@ html:has(.panel-menu[open]) {
   padding: 0 13px;
   gap: 11px;
   font-size: 12px;
-  color: var(--color-paper-light);
-  background: var(--color-green);
 }
 
 .drawer-language {
@@ -258,11 +256,6 @@ html:has(.panel-menu[open]) {
 
 .panel-menu :is(a:any-link, button):is(:hover, :focus-visible) {
   color: var(--color-accent);
-}
-
-.panel-menu .drawer-reserve:is(:hover, :focus-visible) {
-  color: var(--color-paper-light);
-  background-color: var(--color-ink);
 }
 
 .panel-menu :focus-visible {
@@ -466,4 +459,21 @@ html:has(.panel-menu[open]) {
   background-repeat: repeat;
   background-size: auto;
   background-blend-mode: normal;
+}
+
+.header-reserve,
+.drawer-reserve {
+  --reserve-green-veil: var(--green-texture-veil);
+  color: var(--color-paper-light);
+  background-color: var(--color-green);
+  background-image: linear-gradient(var(--reserve-green-veil), var(--reserve-green-veil)),
+    var(--requested-green-texture);
+  background-position: center;
+  background-size: cover;
+}
+
+.header-reserve:is(:hover, :focus-visible),
+.panel-menu .drawer-reserve:any-link:is(:hover, :focus-visible) {
+  --reserve-green-veil: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  color: var(--color-paper-light);
 }

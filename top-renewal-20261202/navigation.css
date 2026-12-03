@@ -66,6 +66,10 @@ summary {
   top: var(--header-top, var(--site-notice-height));
 }
 
+.client-review .header.scrolled {
+  color: #000;
+}
+
 .header .desktop-nav {
   gap: clamp(16px, 2.2vw, 38px);
 }
@@ -91,17 +95,8 @@ summary {
   align-items: center;
   min-height: 44px;
   padding-inline: 15px;
-  border: 1px solid currentColor;
   font-size: 13px;
   white-space: nowrap;
-}
-
-.header-reserve:hover {
-  background: rgb(255 255 255 / .14);
-}
-
-.header.scrolled .header-reserve:hover {
-  background: rgb(45 77 58 / .08);
 }
 
 .menu-dialog {
