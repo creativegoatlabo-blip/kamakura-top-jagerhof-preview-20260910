@@ -454,11 +454,24 @@ html:has(.panel-menu[open]) {
 .renewal-footer,
 .opening-motion .opening-backdrop::after,
 .client-review .opening-story:not(.opening-motion) .concept-edition {
-  background-image: linear-gradient(var(--green-texture-veil), var(--green-texture-veil)),
+  background-image: var(--green-section-shading,
+      linear-gradient(var(--green-texture-veil), var(--green-texture-veil))),
     var(--requested-green-texture);
   background-repeat: repeat;
   background-size: auto;
   background-blend-mode: normal;
+}
+
+@media (max-width: 767px) {
+  :is(.opening-story, .works-intro, .locations, .renewal-footer) {
+    --green-section-shading:
+      radial-gradient(ellipse at 17% 16%, rgb(141 164 136 / 25%), transparent 62%),
+      linear-gradient(146deg, rgb(80 107 90 / 10%), rgb(11 29 20 / 39%));
+  }
+
+  .locations {
+    background-position: left top, left top, 0 var(--location-background-y, 0px);
+  }
 }
 
 .header-reserve,

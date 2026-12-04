@@ -162,7 +162,7 @@
 @media (max-width: 767px) {
   .locations {
     --location-gutter: 24px;
-    --location-width: min(228px, calc(100vw - 48px));
+    --location-width: min(284px, calc(100vw - 72px));
     --location-gap: 20px;
   }
   .locations-heading { display: block; margin-bottom: 24px; }
@@ -170,8 +170,10 @@
   .location-filters { display: flex; flex-wrap: wrap; gap: 0 15px; margin-bottom: 12px; }
   .location-filters button { font-size: 13px; }
   .location-track, .location-controls { grid-column: 1; }
+  .location-photo { aspect-ratio: 4 / 5; }
   .location-photo-toggle { opacity: 1; pointer-events: auto; }
   .location-card-copy { padding-top: 14px; }
+  .location-card .location-detail { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .location-photo-interior { transition: none; }

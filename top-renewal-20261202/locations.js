@@ -15,6 +15,7 @@
   const next = controls.querySelector('[data-location-direction="1"]');
   const status = section.querySelector('#location-status');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 767px)');
   const header = document.getElementById('header');
   let travel = 0;
   let stickyTop = 0;
@@ -42,20 +43,23 @@
     updateControls();
     const maxScroll = track.scrollWidth - track.clientWidth;
     stickyTop = (header?.offsetHeight ?? 0) + 10;
-    travel = reducedMotion.matches || maxScroll <= 1 ? 0 : maxScroll;
-    scrollArea.style.setProperty('--location-travel', `${travel}px`);
-    scrollArea.style.setProperty('--location-sticky-top', `${stickyTop}px`);
-    scrollArea.classList.toggle('is-scroll-linked', travel > 0);
+    let photoHeight = null;
     if (!reducedMotion.matches) {
       // Use the full list and controls for sizing, even with a filter selected.
       browser.classList.add('is-measuring-photos');
       const controlsAndCopyHeight = browser.getBoundingClientRect().height - referencePhoto.getBoundingClientRect().height;
       browser.classList.remove('is-measuring-photos');
       const availableHeight = document.documentElement.clientHeight - stickyTop - controlsAndCopyHeight - 10;
-      scrollArea.style.setProperty('--location-photo-max-height', `${Math.max(140, Math.floor(availableHeight))}px`);
-    } else {
-      scrollArea.style.removeProperty('--location-photo-max-height');
+      if (!mobile.matches || availableHeight >= 160) {
+        photoHeight = Math.max(140, Math.floor(availableHeight));
+      }
     }
+    travel = photoHeight === null || maxScroll <= 1 ? 0 : maxScroll;
+    scrollArea.style.setProperty('--location-travel', `${travel}px`);
+    scrollArea.style.setProperty('--location-sticky-top', `${stickyTop}px`);
+    scrollArea.classList.toggle('is-scroll-linked', travel > 0);
+    if (photoHeight === null) scrollArea.style.removeProperty('--location-photo-max-height');
+    else scrollArea.style.setProperty('--location-photo-max-height', `${photoHeight}px`);
     rememberProgress(scrollProgress());
   }
 
@@ -102,7 +106,7 @@
 
     const panelTop = browser.getBoundingClientRect().top;
     track.querySelector('.location-photo-fade')?.remove();
-    const outgoingPhotos = reducedMotion.matches ? null : snapshotVisiblePhotos();
+    const outgoingPhotos = reducedMotion.matches || mobile.matches ? null : snapshotVisiblePhotos();
     const area = button.dataset.locationFilter;
     for (const filter of filters.querySelectorAll('button')) {
       filter.setAttribute('aria-pressed', String(filter === button));
@@ -169,6 +173,13 @@
     });
     toggle.hidden = false;
   }
+
+  const photoLoader = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    for (const card of cards) card.querySelector('.location-photo-exterior').loading = 'eager';
+    photoLoader.disconnect();
+  }, {rootMargin: '400px 0px'});
+  photoLoader.observe(section);
 
   filters.hidden = false;
   track.addEventListener('scroll', updateControls, { passive: true });

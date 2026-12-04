@@ -277,6 +277,10 @@ a:is(:hover, :focus-visible) .link-arrow { transform: translateX(5px); }
   .course-caption h3 { font-size: clamp(22px, 5.9vw, 30px); letter-spacing: .015em; word-break: keep-all; }
   .course-caption p { margin-top: 4px; font-size: 13px; }
   .course-card__more { margin-top: 14px; font-size: 12px; }
+  .course-anniversary .course-card__link {
+    --course-shade-midpoint: max(16%, 150px);
+    --course-shade-end: max(49%, 250px);
+  }
   .course-anniversary .course-image img {
     object-position: center 86%;
     scale: 1.08;
@@ -352,12 +356,6 @@ a:is(:hover, :focus-visible) .link-arrow { transform: translateX(5px); }
   .visit-button { padding-inline: 7px; gap: 2px; font-size: 12.5px; }
   .visit-button-arrow { font-size: 15px; }
   .visit-note { font-size: 11px; text-wrap: balance; }
-}
-@media (max-width: 389px), (max-width: 767px) and (max-height: 640px) {
-  .course-anniversary .course-card__link {
-    --course-shade-midpoint: max(16%, 150px);
-    --course-shade-end: max(49%, 250px);
-  }
 }
 @media (min-width: 520px) and (max-width: 767px) and (orientation: landscape) {
   .course-anniversary .course-image img { object-position: center 70%; }
