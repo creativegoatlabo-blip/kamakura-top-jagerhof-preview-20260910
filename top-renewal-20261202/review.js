@@ -555,7 +555,7 @@
   });
 
   document.querySelectorAll('#footer .site-footer__group details').forEach(section => {
-    const setOpen = setupDetailsAccordion(section, section.querySelector('ul'),
+    const setOpen = setupDetailsAccordion(section, section.querySelector(':scope > :not(summary)'),
       () => mobileDrawer.matches ? accordionMotion : null);
 
     function syncFooterSection() {

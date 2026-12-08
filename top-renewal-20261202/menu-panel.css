@@ -107,6 +107,7 @@ html:has(.panel-menu[open]) {
 .drawer-primary a,
 .drawer-next,
 .drawer-list a,
+.drawer-index-link,
 .drawer-back,
 .drawer-services a,
 .drawer-social a {
@@ -212,8 +213,15 @@ html:has(.panel-menu[open]) {
   font: 500 14px/1.6 var(--font-body);
 }
 
-.drawer-list + h3 {
+:is(.drawer-list, .drawer-index-link) + h3 {
   margin-block: clamp(34px, 5vh, 48px) 10px;
+}
+
+.drawer-index-link {
+  width: fit-content;
+  margin-top: 8px;
+  gap: 14px;
+  font-size: 14px;
 }
 
 .drawer-back {
@@ -345,7 +353,7 @@ html:has(.panel-menu[open]) {
     font-size: 14px;
   }
 
-  .drawer-categories .drawer-list + h3 {
+  .drawer-categories :is(.drawer-list, .drawer-index-link) + h3 {
     margin-block: 18px 6px;
   }
 }
@@ -383,70 +391,12 @@ html:has(.panel-menu[open]) {
   }
 }
 
-/* 工房の壁に落ちるやわらかな光を、緑の面に重ねる。 */
-.opening-story,
-.works-intro,
-.renewal-footer {
-  background-color: var(--color-green);
-  background-image:
-    radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
-    radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
-    radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%),
-    linear-gradient(135deg, rgb(15 31 22 / .08), transparent 55%, rgb(12 29 20 / .08));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .opening-motion .opening-backdrop::after {
-    background-color: var(--color-green);
-    background-image:
-      radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
-      radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
-      radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .client-review .concept-edition {
-    background-color: var(--color-green);
-    background-image: radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%), radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%);
-  }
-}
-
-/* CSS内の微細な粒子と陰影で、塗り壁のような手触りを表現する。 */
+/* オリーブ色の背景に、微細な粒子と斜めの陰影を重ねる。 */
 :root {
-  --green-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.12' numOctaves='3' stitchTiles='stitch' seed='9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.60'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.72'/%3E%3C/svg%3E");
-}
-.opening-story, .works-intro, .renewal-footer {
-  background-image: var(--green-grain),
-    radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
-    radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
-    radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%),
-    linear-gradient(135deg, rgb(15 31 22 / .08), transparent 55%, rgb(12 29 20 / .08));
-  background-size: 180px 180px, auto, auto, auto, auto;
-  background-blend-mode: soft-light, normal, normal, normal, normal;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .opening-motion .opening-backdrop::after {
-    background-image: var(--green-grain),
-      radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%),
-      radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%),
-      radial-gradient(ellipse 50% 55% at 70% 5%, rgb(158 177 148 / .11), transparent 75%);
-    background-size: 180px 180px, auto, auto, auto;
-    background-blend-mode: soft-light, normal, normal, normal;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .client-review .concept-edition {
-    background-image: var(--green-grain), radial-gradient(ellipse 48% 67% at 18% 25%, rgb(189 204 173 / .15), transparent 75%), radial-gradient(ellipse 40% 62% at 83% 72%, rgb(9 25 17 / .20), transparent 75%);
-    background-size: 180px 180px, auto, auto;
-    background-blend-mode: soft-light, normal, normal;
-  }
+  --section-green: #474b36;
+  --green-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.23 .39' numOctaves='3' stitchTiles='stitch' seed='9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='192' height='192' filter='url(%23g)' opacity='.53'/%3E%3C/svg%3E");
 }
 
-/* 素材の平均色を重ね、深緑の色味を保ったまま模様の濃淡を抑える。 */
-:root {
-  --requested-green-texture: url("./assets/green-texture-20261127.png?v=9f69c418f7f4");
-  --green-texture-veil: rgb(60 88 71 / 40%);
-}
 .site-notice,
 .opening-story,
 .works-intro,
@@ -454,33 +404,26 @@ html:has(.panel-menu[open]) {
 .renewal-footer,
 .opening-motion .opening-backdrop::after,
 .client-review .opening-story:not(.opening-motion) .concept-edition {
-  background-image: var(--green-section-shading,
-      linear-gradient(var(--green-texture-veil), var(--green-texture-veil))),
-    var(--requested-green-texture);
-  background-repeat: repeat;
-  background-size: auto;
-  background-blend-mode: normal;
+  background-color: var(--section-green);
+  background-image: var(--green-grain),
+    radial-gradient(ellipse at 19% 13%, rgb(152 145 100 / 14%), transparent 68%),
+    linear-gradient(134deg, transparent 23%, rgb(26 30 24 / 44%) 96%);
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: 192px 192px, 100% 100%, 100% 100%;
+  background-blend-mode: overlay, normal, normal;
 }
 
-@media (max-width: 767px) {
-  :is(.opening-story, .works-intro, .locations, .renewal-footer) {
-    --green-section-shading:
-      radial-gradient(ellipse at 17% 16%, rgb(141 164 136 / 25%), transparent 62%),
-      linear-gradient(146deg, rgb(80 107 90 / 10%), rgb(11 29 20 / 39%));
-  }
-
-  .locations {
-    background-position: left top, left top, 0 var(--location-background-y, 0px);
-  }
+.locations {
+  background-position: 0 var(--location-background-y, 0px), left top, left top;
 }
 
 .header-reserve,
 .drawer-reserve {
-  --reserve-green-veil: var(--green-texture-veil);
+  --reserve-green-veil: rgb(60 88 71 / 40%);
   color: var(--color-paper-light);
   background-color: var(--color-green);
   background-image: linear-gradient(var(--reserve-green-veil), var(--reserve-green-veil)),
-    var(--requested-green-texture);
+    url("./assets/green-texture-20261127.png?v=9f69c418f7f4");
   background-position: center;
   background-size: cover;
 }
