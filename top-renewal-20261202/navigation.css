@@ -455,6 +455,17 @@ summary {
   padding: 0;
 }
 
+.site-footer__course-lists h3 {
+  margin: 12px 0 4px;
+  font: 500 13px/1.6 var(--font-body);
+  letter-spacing: .045em;
+  color: var(--color-paper-light);
+}
+
+.site-footer__course-lists ul + h3 {
+  margin-top: 14px;
+}
+
 .site-footer__group a,
 .site-footer__social a,
 .site-footer__language,
@@ -692,6 +703,10 @@ summary {
 
   .site-footer__group ul {
     padding: 0 0 9px 7px;
+  }
+
+  .site-footer__course-lists h3 {
+    margin-left: 7px;
   }
 
   .site-footer__group a {
