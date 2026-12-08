@@ -5,8 +5,7 @@
   --location-gap: 52px;
   --location-text: var(--color-paper-light);
   --location-muted: var(--color-paper);
-  background: var(--color-green);
-  background-position: 0 var(--location-background-y, 0px);
+  --green-paper-offset-y: var(--location-background-y, 0px);
   color: var(--location-text);
 }
 .locations-heading {
